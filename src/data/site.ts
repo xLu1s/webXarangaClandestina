@@ -17,6 +17,9 @@ export const siteConfig = {
 
 export type Locale = 'es' | 'va';
 
+/** Shown when a visitor has not chosen a language. Indexed paths stay in `routes`. */
+export const defaultLocale: Locale = 'va';
+
 export const localePath = (locale: Locale) => locale === 'va' ? '/va/' : '/';
 
 export const whatsappUrl = (message: string) =>

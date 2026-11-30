@@ -2,9 +2,10 @@
 import '../styles/global.css';
 import { content } from '../data/content';
 import type { FaqItem, Crumb } from '../data/seo';
+import { localeBootScript } from '../data/localePreference';
 import { buildJsonLd, hreflangLinks, pageCanonical } from '../data/seo';
 import { localizedPath, type RouteId } from '../data/routes';
-import { siteConfig, type Locale } from '../data/site';
+import { defaultLocale, siteConfig, type Locale } from '../data/site';
 
 interface Props {
   locale?: Locale;
@@ -18,7 +19,7 @@ interface Props {
 }
 
 const {
-  locale = 'es',
+  locale = defaultLocale,
   route = 'home',
   title,
   description,
@@ -59,6 +60,7 @@ const jsonLd = buildJsonLd({
 <html lang={copy.lang}>
   <head>
     <meta charset="UTF-8" />
+    <script is:inline set:html={localeBootScript()} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />

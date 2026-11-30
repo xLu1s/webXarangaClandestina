@@ -12,6 +12,8 @@ La galería muestra una entrada festera en Cocentaina, un pasacalle, percusión,
 
 - Castellano: https://www.xarangaclandestina.es/
 - Valencià: https://www.xarangaclandestina.es/va/
+
+Quien entra en la portada sin una elección previa ve el valenciano. Las URLs en castellano siguen publicadas en la misma dirección.
 - Moros y Cristianos: https://www.xarangaclandestina.es/moros-y-cristianos/
 - Moros i Cristians: https://www.xarangaclandestina.es/va/moros-i-cristians/
 - Alicante y Valencia: https://www.xarangaclandestina.es/charanga-alicante-valencia/

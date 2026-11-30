@@ -3,7 +3,7 @@ import type { Locale } from './site';
 export const routeIds = ['home', 'moros', 'zone'] as const;
 export type RouteId = (typeof routeIds)[number];
 
-/** Canonical paths. Valencian lives under /va/ and is never a copy of the Spanish slug. */
+/** Canonical paths. Valencian lives under /va/ and is never a copy of the Spanish slug. These URLs stay put; the visitor default is applied in the browser. */
 export const routes: Record<RouteId, Record<Locale, string>> = {
   home: { es: '/', va: '/va/' },
   moros: { es: '/moros-y-cristianos/', va: '/va/moros-i-cristians/' },

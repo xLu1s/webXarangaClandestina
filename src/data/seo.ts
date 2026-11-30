@@ -38,7 +38,7 @@ export const hreflangLinks = (route: RouteId) => {
   return [
     { hreflang: 'es', href: spanish },
     { hreflang: 'ca-valencia', href: valencian },
-    { hreflang: 'x-default', href: spanish },
+    { hreflang: 'x-default', href: valencian },
   ];
 };
 
@@ -80,7 +80,7 @@ export const websiteJsonLd = () => ({
   name: siteConfig.legalName,
   alternateName: 'La Clandestina Alcoi',
   publisher: { '@id': ORGANIZATION_ID },
-  inLanguage: ['es', 'ca-valencia'],
+  inLanguage: ['ca-valencia', 'es'],
 });
 
 export interface Crumb {
