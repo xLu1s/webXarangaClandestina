@@ -58,8 +58,8 @@ const brandHref = mode === 'home' ? '#inicio' : homeHref;
 
     <div class="nav-actions">
       <div class="language-switch" aria-label={copy.footer.language}>
-        <a href={localizedPath(route, 'es')} lang="es" hreflang="es" aria-current={locale === 'es' ? 'page' : undefined}>ES</a>
-        <a href={localizedPath(route, 'va')} lang="ca-valencia" hreflang="ca-valencia" aria-current={locale === 'va' ? 'page' : undefined}>VA</a>
+        <a href={localizedPath(route, 'es')} lang="es" hreflang="es" data-set-locale="es" aria-current={locale === 'es' ? 'page' : undefined}>ES</a>
+        <a href={localizedPath(route, 'va')} lang="ca-valencia" hreflang="ca-valencia" data-set-locale="va" aria-current={locale === 'va' ? 'page' : undefined}>VA</a>
       </div>
       <a class="nav-cta" href={whatsappUrl(greeting)} target="_blank" rel="noopener noreferrer">{copy.nav.budget}</a>
       <button class="menu-toggle" id="menu-toggle" aria-label={copy.nav.open} aria-expanded="false" aria-controls="mobile-menu">

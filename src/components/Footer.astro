@@ -57,8 +57,8 @@ const currentPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${A
       </div>
       <div>
         <h2>{copy.footer.language}</h2>
-        <a href={localizedPath(route, 'es')} hreflang="es" lang="es" aria-current={locale === 'es' ? 'page' : undefined}>Castellano</a>
-        <a href={localizedPath(route, 'va')} hreflang="ca-valencia" lang="ca-valencia" aria-current={locale === 'va' ? 'page' : undefined}>Valencià</a>
+        <a href={localizedPath(route, 'es')} hreflang="es" lang="es" data-set-locale="es" aria-current={locale === 'es' ? 'page' : undefined}>Castellano</a>
+        <a href={localizedPath(route, 'va')} hreflang="ca-valencia" lang="ca-valencia" data-set-locale="va" aria-current={locale === 'va' ? 'page' : undefined}>Valencià</a>
       </div>
       {socialLinks.length > 0 && <div><h2>Social</h2>{socialLinks.map(([name, url]) => <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>)}</div>}
     </div>

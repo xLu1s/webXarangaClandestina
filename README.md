@@ -18,8 +18,9 @@ Landing bilingüe de la charanga La Clandestina, construida con Astro y Tailwind
 - `src/data/media.ts`: rutas y textos alternativos de todas las fotos y vídeos.
 - `src/images/logo.webp`: logo original editable.
 - `public/logo.webp`: versión pública utilizada por Google y datos estructurados.
-- `/`: versión en castellano.
-- `/va/`: versión en valenciano.
+- `/`: versión en castellano. La URL no se mueve.
+- `/va/`: versión en valenciano, y la que ve quien entra en `/` sin una elección guardada.
+- El selector (ES / VA y el pie) guarda la elección en el navegador. Esa elección se aplica la próxima vez que se abre `/`.
 
 Los perfiles sociales están vacíos a propósito. Solo se muestran después de añadir una URL real en `src/data/site.ts`.
 
@@ -50,7 +51,7 @@ El teléfono está centralizado como `34663401455` en `src/data/site.ts`. El for
 - `public/robots.txt` permite rastreo y apunta al sitemap.
 - `public/sitemap-images.xml` declara el logo y la imagen social para Google Imágenes.
 - `@astrojs/sitemap` incluye automáticamente `/` y `/va/` al compilar.
-- Cada idioma tiene título, descripción, canonical, `hreflang` y locale Open Graph propios.
+- Cada idioma tiene título, descripción, canonical, `hreflang` y locale Open Graph propios. `x-default` apunta a la versión en valenciano.
 - `src/layouts/Layout.astro` genera datos estructurados `MusicGroup` sin testimonios ni cifras ficticias.
 - `public/og-default.webp` es la tarjeta social de 1200 × 630 px.
 

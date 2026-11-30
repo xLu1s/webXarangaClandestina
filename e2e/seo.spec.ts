@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { content } from '../src/data/content';
 import { landingH1, landings, type LandingId } from '../src/data/landings';
 import { indexablePaths, routes, type RouteId } from '../src/data/routes';
+import { LOCALE_STORAGE_KEY } from '../src/data/localePreference';
 import { absoluteUrl } from '../src/data/seo';
 import type { Locale } from '../src/data/site';
 
@@ -34,6 +35,9 @@ const pages: { route: RouteId; locale: Locale; title: string; h1: string; faqs: 
 test.describe('indexable pages', () => {
   for (const pageCase of pages) {
     test(`${pageCase.locale} ${pageCase.route} has title, H1, canonical, hreflang and JSON-LD`, async ({ page }) => {
+      await page.addInitScript(({ key, locale }) => {
+        localStorage.setItem(key, locale);
+      }, { key: LOCALE_STORAGE_KEY, locale: pageCase.locale });
       const path = routes[pageCase.route][pageCase.locale];
       const response = await page.goto(path);
       expect(response?.ok()).toBe(true);
@@ -48,7 +52,7 @@ test.describe('indexable pages', () => {
       expect(alternates).toEqual([
         { hreflang: 'es', href: absoluteUrl(routes[pageCase.route].es) },
         { hreflang: 'ca-valencia', href: absoluteUrl(routes[pageCase.route].va) },
-        { hreflang: 'x-default', href: absoluteUrl(routes[pageCase.route].es) },
+        { hreflang: 'x-default', href: absoluteUrl(routes[pageCase.route].va) },
       ]);
 
       const graph = await page.locator('script[type="application/ld+json"]').evaluate((node) => JSON.parse(node.textContent || '{}'));
@@ -126,6 +130,9 @@ test('gallery videos are not requested on load', async ({ page }) => {
   page.on('request', (request) => {
     if (request.url().includes('.mp4')) videos.push(request.url());
   });
+  await page.addInitScript(({ key }) => {
+    localStorage.setItem(key, 'es');
+  }, { key: LOCALE_STORAGE_KEY });
   await page.goto('/');
   await page.waitForLoadState('networkidle');
   expect(videos).toEqual([]);

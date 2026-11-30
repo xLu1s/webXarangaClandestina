@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { content } from './content';
 import { landingH1, landingPlainText, landings } from './landings';
 import { indexablePaths, routes } from './routes';
-import { absoluteUrl, areaServed, buildJsonLd, hreflangLinks, organizationJsonLd } from './seo';
+import { absoluteUrl, areaServed, buildJsonLd, hreflangLinks, organizationJsonLd, websiteJsonLd } from './seo';
 
 const phone = '+34 663 401 455';
 
@@ -33,6 +33,7 @@ describe('structured data', () => {
     const website = graph['@graph'].find((node) => node['@type'] === 'WebSite');
     expect(group).toMatchObject({ url: absoluteUrl('/') });
     expect(website).toMatchObject({ url: absoluteUrl('/') });
+    expect(websiteJsonLd().inLanguage).toEqual(['ca-valencia', 'es']);
   });
 
   it('adds FAQPage only when the page has questions', () => {
@@ -72,12 +73,13 @@ describe('structured data', () => {
     expect(home['@graph'].some((node) => node['@type'] === 'FAQPage')).toBe(false);
   });
 
-  it('pairs hreflang with the same page in the other language', () => {
+  it('points x-default at Valencian and keeps the Spanish URL as es', () => {
     expect(hreflangLinks('zone')).toEqual([
       { hreflang: 'es', href: absoluteUrl(routes.zone.es) },
       { hreflang: 'ca-valencia', href: absoluteUrl(routes.zone.va) },
-      { hreflang: 'x-default', href: absoluteUrl(routes.zone.es) },
+      { hreflang: 'x-default', href: absoluteUrl(routes.zone.va) },
     ]);
+    expect(hreflangLinks('home').find((link) => link.hreflang === 'x-default')?.href).toBe(absoluteUrl(routes.home.va));
     expect(routes.zone.va.startsWith('/va/')).toBe(true);
     expect(routes.moros.va.startsWith('/va/')).toBe(true);
   });
